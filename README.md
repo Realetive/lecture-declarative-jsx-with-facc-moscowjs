@@ -1,50 +1,194 @@
-<p align="center">
-  <a href="https://revealjs.com">
-  <img src="https://hakim-static.s3.amazonaws.com/reveal-js/logo/v1/reveal-black-text-sticker.png" alt="reveal.js" width="500">
-  </a>
-  <br><br>
-  <a href="https://github.com/hakimel/reveal.js/actions"><img src="https://github.com/hakimel/reveal.js/workflows/tests/badge.svg"></a>
-  <a href="https://slides.com/"><img src="https://s3.amazonaws.com/static.slid.es/images/slides-github-banner-320x40.png?1" alt="Slides" width="160" height="20"></a>
-</p>
+# Декларативные JSX-шаблоны. Паттерн FaCC
 
-reveal.js is an open source HTML presentation framework. It enables anyone with a web browser to create beautiful presentations for free. Check out the live demo at [revealjs.com](https://revealjs.com/).
+Рассмотрим возможности React с точки зрения шаблонизации: что не так с хуками и функциональными компонентами, какие приёмы предлагает нам архитектура, как это делают опытные разработчики и что из этого можем позаимствовать мы.
 
-The framework comes with a powerful feature set including [nested slides](https://revealjs.com/vertical-slides/), [Markdown support](https://revealjs.com/markdown/), [Auto-Animate](https://revealjs.com/auto-animate/), [PDF export](https://revealjs.com/pdf-export/), [speaker notes](https://revealjs.com/speaker-view/), [LaTeX typesetting](https://revealjs.com/math/), [syntax highlighted code](https://revealjs.com/code/) and an [extensive API](https://revealjs.com/api/).
+- Плюсы JSX
+    - Вы всегда* можете сказать, как будет выглядеть результатирующий HTML
+      *в большинстве случаев
+- Проблемы JSX (TODO: привести пример на реальном примере, бизнес-задаче, например, компонента карточки товара)
+	- JSX — не шаблонизатор
+	- prop-дриллинг (TODO: привести примеры)
+	- смешивание пропсов с данными, состоянием и стилизацией
+	- ~~Virtual DOM~~
+- Про классовые компоненты и `extend`
+	- `super(...args)`
+- Про декларативность и связь с шаблонами
+	- MoscowJS 22 — Шаблонизация, как дедушка завещал — Алексей Ярошевич https://youtu.be/GG669JZeJw0
+	- Правильная шаблонизация https://medium.com/@qfox/правильная-шаблонизация-34d55e3b8dfd
+	- трехзвенная архитектура, двухпроходность (коротко рассказать, привести примеры)
+- Про XSLT
+	- краткая история
+	- примеры шаблонов
+- Паттерн render props
+- Паттерн FaCC
+	- базовые понятия
+	- работа с React.Children
+	- `append`, `prepend`, `replace`, `extend`
+- Раскопки
+    - библиотека 8-летней давности. Позволяет писать XSLT-шаблоны на JSX: https://github.com/sebastien/jsxml
+    - JSON-конструктор форм:
+        - https://react-declarative.github.io/
+        - https://github.com/react-declarative/react-declarative
+        - https://github.com/react-declarative/react-declarative-storybook
 
----
+TODO:
 
-Want to create reveal.js presentation in a graphical editor? Try <https://slides.com>. It's made by the same people behind reveal.js.
+- https://stenciljs.com/docs/templating-jsx — использование слотов
+- Какая польза от доклада и паттерна FaCC? — привести пример реального компонента
+  - бонус — где не стоит её использовать (например, он сложный)?
+  - возможно, как минус — расширяемость позволяет «наделать делов»
 
----
+----------------------------------------------------------------------
 
-### Sponsors
-Hakim's open source work is supported by <a href="https://github.com/sponsors/hakimel">GitHub sponsors</a>. Special thanks to:
-<div align="center">
-  <table>
-    <td align="center">
-      <a href="https://workos.com/?utm_campaign=github_repo&utm_medium=referral&utm_content=revealjs&utm_source=github">
-        <div>
-          <img src="https://user-images.githubusercontent.com/629429/151508669-efb4c3b3-8fe3-45eb-8e47-e9510b5f0af1.svg" width="290" alt="WorkOS">
-        </div>
-        <b>Your app, enterprise-ready.</b>
-        <div>
-          <sub>Start selling to enterprise customers with just a few lines of code. Add Single Sign-On (and more) in minutes instead of months.</sup>
-        </div>
-      </a>
-    </td>
-  </table>
-</div>
+Что такое декларативность / императивность
 
----
+Что такое декларативная **шаблонизация**?
 
-### Getting started
-- 🚀 [Install reveal.js](https://revealjs.com/installation)
-- 👀 [View the demo presentation](https://revealjs.com/demo)
-- 📖 [Read the documentation](https://revealjs.com/markup/)
-- 🖌 [Try the visual editor for reveal.js at Slides.com](https://slides.com/)
-- 🎬 [Watch the reveal.js video course (paid)](https://revealjs.com/course)
+Какие преимущества у декларативной шаблонизации?
 
---- 
-<div align="center">
-  MIT licensed | Copyright © 2011-2024 Hakim El Hattab, https://hakim.se
-</div>
+— Возможность доопределить шаблон **после** декларации. Например, добавить meta-тег в шаблоне бизнес-сущности, а не в шаблоне `<head>`.
+
+----------------------------------------------------------------------
+
+В текущей же версии есть целый рездел «[Learn React](https://react.dev/learn) > 
+[Managing State](https://react.dev/learn/managing-state) > [Reacting to Input with State](https://react.dev/learn/reacting-to-input-with-state)» с контр-примерами императивного манипулирования DOM против «декларативного» подхода c React. Правда, в самих примерах непонятно, зачем (или при чём) тут React.
+
+> Хорошее объяснение, почему React называет себя декларативным: https://medium.com/trabe/why-is-react-declarative-a-story-about-function-components-aaae83198f79
+
+Для кого-то представленный пример покажется удовлетворительным, но не для меня.
+
+----------------------------------------------------------------------
+
+Но мы с вами говорим сегодня только о шаблонизации, т. е. о разметке, т. е. о JSX.
+
+----------------------------------------------------------------------
+
+Признаки императивной разметки:
+
+- наличие `if-else` (в том числе тернарные) / `switch-case`-состояний (+ это увеличивает метрику *complexity* — сложность восприятия кода)
+
+Что такое *сложность кода*?
+
+> Под сложностью кода понимается запутанность и изощренность программного обеспечения. Она определяется тем, насколько сложно понимать, изменять и поддерживать код.
+> 
+> — [Code Complexity: A Complete Guide](https://blog.codacy.com/code-complexity)
+
+Чем заменить? В мире декларативных шаблонизаторов есть приём `matching`  — сопоставление «один-к-одному» состояния и представления. Маппингом!
+
+- порядок декларации == порядок результата
+
+----------------------------------------------------------------------
+
+Примеры декларативных языков: HTML, CSS, SQL, XSLT
+
+> «Безусловно» декларативные шаблоны (шаблоны без условий)
+
+----------------------------------------------------------------------
+
+Паттерн FaCC. Добавляем `append`, `prepend`, `replace`, `extend`
+
+----------------------------------------------------------------------
+
+
+Связь с задачей — берём конкретную задачу вёрстки товара (с полями цены, названия, описания, картинки) и ищем решение в инете.
+ + дизайн
+
+--------
+
+Декларативность или императивность — привести пример
+
+----------
+
+— Что будет, если PHP-разработчиков заставить писать UI на JavaScript
+— PHP — шаблонизатор, JSX — нет.
+
+---------
+
+Почему в Реакт нельзя использовать декларативную шаблонизацию (типа как XJST)
+
+-----------
+
+Примеры с кодом — сократить до трёх
+
+-----------
+
+XSLT — переделать пример с Книг на карточку продукта
+
+-----------
+
+
+```json
+{
+  "store": {
+    "product": [
+      {
+        "id": "1",
+        "title": "Product 1",
+        "subtitle": "Subtitle 1",
+        "variants": [
+          {
+            "id": "1",
+            "price": { "currency": "USD", "original": "100", "old": "200", "sale": "50" },
+            "property": { "size": "m", "color": "red" }
+          },
+          {
+            "id": "2",
+            "price": { "currency": "USD", "original": "100", "old": "200", "sale": "50" },
+            "property": { "size": "l", "color": "blue" }
+          },
+          {
+            "id": "3",
+            "price": { "currency": "USD", "original": "120", "old": "220", "sale": "50" },
+            "property": { "size": "xl", "color": "green" }
+          },
+          {
+            "id": "4",
+            "price": { "currency": "USD", "original": "120", "old": "220", "sale": "50" },
+            "property": { "size": "xxl", "color": "yellow" }
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "title": "Product 2",
+        "subtitle": "Subtitle 2",
+        "variants": [
+          {
+            "id": "1",
+            "price": { "currency": "USD", "original": "100", "old": "200", "sale": "50" },
+            "property": { "size": "m", "color": "red" }
+          },
+          {
+            "id": "2",
+            "price": { "currency": "USD", "original": "100", "old": "200", "sale": "50" },
+            "property": { "size": "l", "color": "blue" }
+          },
+          {
+            "id": "3",
+            "price": { "currency": "USD", "original": "120", "old": "220", "sale": "50" },
+            "property": { "size": "xl", "color": "green" }
+          },
+          {
+            "id": "4",
+            "price": { "currency": "USD", "original": "120", "old": "220", "sale": "50" },
+            "property": { "size": "xxl", "color": "yellow" }
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+
+Шаблон (https://github.com/search?q=WWTBAM&type=repositories)
+- https://github.com/PaveTranquil/WWTBAM
+- https://github.com/deiuch/wwtbam_control_program/tree/master/WindowsApplication1/WindowsApplication2/bin/Debug/Source_RUS
+
+
+XJST — меньше врмени на демонстрацию API
+Что же тут декларативного (по сравнению с Реакт)?
+
+Возможность модифицировать как в CSS (но есть обратная сторона…) даже не редактируя исходный код компонента.
+
+М. б. заменить пример с link на product с задачей, напр., заменить картинку
