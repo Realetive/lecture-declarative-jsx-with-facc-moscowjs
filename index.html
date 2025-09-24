@@ -1,7 +1,4 @@
 <!-- Поиграть с контрастностью для блоков кода -->
-<!-- Примеры императивного vs декларативного -->
-  <!-- + терминология -->
-  <!-- https://habr.com/ru/articles/324688/#comment_10135528 -->
 <!-- Контакты -->
 <!-- Ключевые библиотеки, использующие данный паттерн -->
   <!-- Downshift https://github.com/downshift-js/downshift -->
@@ -225,14 +222,22 @@
       <section>
         <aside class="notes">
           «просто 30 секунд или одну минуту – маленькую историческую справку дать» — КРАТЕНЬКО про…
+          <ul>
+            <li>
+              <li>— что такое JSX</li>
+              <li>- что такое декларативность</li>
+              <li>- и как эти знания могут помочь нам уменьшить объёмы шаблонного кода в соверменном React'е</li>
+          </ul>
+          Приступим!
         </aside>
         <h2>Про что доклад?</h2>
-        <ul>
-          <li class="fragment">про Developer eXperience</li>
-          <li class="fragment">декларативность и её связь с шаблонами</li>
-          <li class="fragment">шаблонизацию и JSX</li>
-          <li class="fragment">классовые React-компоненты</li>
-        </ul>
+        <br>
+        <br>
+        <br>
+        <div class="center">
+          <h2 class="r-fit-text fragment">декларативность и её связь с JSX</h2>
+          <h2 class="r-fit-text fragment">про Developer eXperience</h2>
+        </div>
       </section>
       <section id="make-it-pretty">
         <aside class="notes">
@@ -245,7 +250,6 @@
           </p>
           <p>Очевидно:</p>
           <ul>
-            <li>данные хранятся на сервере и доступны по API (rest/rpc/graphql)</li>
             <li>в рамках проекта будет более чем одно представление этой сущности (карточка товара, событие в календаре, миниатюра, предпросмотр в OpenGraph и т. д.)</li>
           </ul>
           <p>Т. е. у нас есть дизайн, нам нужно получить HTML + CSS + интерактив (JS).</p>
@@ -276,9 +280,8 @@
       </section>
       <section class="center">
         <aside class="notes">
-           <p>Опустим современные подходы к написанию CSS в мире фронтенда и Реакта в частности</p>
-          <p>И за что ещё мы любим Реакт? Правильно — за возможность совместить разметку и интерактив (бизнес-логику).</p>
-          <p>А что нам предоставляет Реакт для разметки? Правильно — JSX.</p>
+          <p>Опустим современные подходы к написанию CSS в мире фронтенда и Реакта в частности</p>
+          <p>Итак, у нас есть JSX, есть хуки, но что такое JSX?</p>
         </aside>
         <h2 class="r-fit-text">HTML + <span class="fragment custom blur-in">CSS</span> + JavaScript</h2>
         <h2 class="r-fit-text fragment">JSX + Hooks = 🫀</h2>
@@ -294,15 +297,14 @@
           <p>…и правильный ответ — да, JSX это всего лишь синтаксический сахар над созданием функции.</p>
           <p>Хотя бытует популярное мнение, что раз «React — это библиотека для построения UI, то JSX —
             это его шаблонизатор… или синтаксис шаблонов…».</p>
-          <p>Но что такое «шаблон»?</p>
+          <p>А что такое «шаблон»?</p>
         </aside>
       </section>
       <section>
         <aside class="notes">
           <p>На этот вопрос у меня есть 4 леммы…</p>
           <p>1, 2, 3, 4.</p>
-          <p>Давайте же посмотрим на то, как используют эти утверждения другие разработчики в своих проектах.</p>
-          <p>Я прошестрил GitHub на тему компонентов, созвучных с ProductCard и вот что нашёль </p>
+          <p>А что значит «декларативные»</p>
         </aside>
         <h2>Что такое шаблон?</h2>
         <blockquote class="fragment">
@@ -320,22 +322,12 @@
       </section>
       <section data-background-image="assets/pictures/legacy.reactjs.org.png" data-transition="fade-out">
         <aside class="notes">
-          <p>Legacy-документация React утверждает, что React декларативен (в текущей версии это утверждение уже не фигурирует).</p>
-          <blockquote>
-            <p>
-              React позволяет без труда создавать интерактивные пользовательские интерфейсы.
-              Создайте простые представления для каждого состояния вашего приложения, и React будет эффективно
-              обновлять и отображать нужные компоненты при изменении данных.
-            </p>
-            <p>
-              Декларативные представления делают ваш код более предсказуемым и легким для отладки.
-            </p>
-          </blockquote>
+          <p>Legacy-документация React утверждает</p>
+          * следующий слайд *
         </aside>
       </section>
       <section data-background-image="assets/pictures/legacy.reactjs.org-focus.png" data-transition="fade">
         <aside class="notes">
-          <p>Legacy-документация React утверждает, что React декларативен (в текущей версии это утверждение уже не фигурирует).</p>
           <blockquote>
             <p>
               React позволяет без труда создавать интерактивные пользовательские интерфейсы.
@@ -351,25 +343,91 @@
       <section data-background-image="assets/pictures/reacting-to-input-with-state.png">
         <aside class="notes">
           <p>
-            В текущей же версии есть целый рездел с контр-примерами императивного манипулирования DOM против
-          «декларативного» подхода c React. Правда, в самих примерах непонятно, зачем (или при чём) тут React.
+            В текущей же версии это утверждение убрали, зато добавили целый рездел с примерами императивного манипулирования DOM против
+            «декларативного» подхода c React.
           </p>
           <p>Давайте взглянем на этот пример…</p>
         </aside>
       </section>
+      <section>
+        <pre><code class="hljs jsx" data-trim data-line-numbers style="max-height: 100%;"><script type="text/template">
+          function Form({status = 'empty'}) {
+            if (status === 'success') {
+              return <h1>That's right!</h1>
+            }
+          
+            return (
+              <>
+                <h2>City quiz</h2>
+                <p>
+                  In which city is there a billboard that turns air into drinkable water?
+                </p>
+                <form>
+                  <textarea disabled={status === 'submitting'} />
+                  <br />
+                  <button disabled={status === 'empty' || status === 'submitting'}>
+                    Submit
+                  </button>
+                  {status === 'error' &&
+                    <p className="Error">
+                      Good guess but a wrong answer. Try again!
+                    </p>
+                  }
+                </form>
+              </>
+            );
+          }              
+        </script></code></pre>
+      </section>
+      <section>
+        <pre data-fragment-index="1"><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+          <h2>City quiz</h2>
+          <p>
+            In which city is there a billboard that turns air into drinkable water?
+          </p>
+          <form>
+            <textarea></textarea>
+            <br>
+            <button disabled>
+              Submit
+            </button>
+          </form>
+        </script></code></pre>
+      </section>
+      <section>
+        <pre><code class="hljs xquery" data-trim data-line-numbers style="max-height: 100%;"><script type="text/template">
+          {function Form status = 'empty'}
+            {if $status === 'success'}
+              <h1>That's right!</h1>
+
+            {else}
+              <h2>City quiz</h2>
+              <p>
+                In which city is there a billboard that turns air into drinkable water?
+              </p>
+              <form>
+                <textarea {if $status == 'submitting'}disabled{/if} />
+                <br />
+                <button {if $status == 'empty' || $status == 'submitting' }disabled{/if}>
+                  Submit
+                </button>
+                {if $status == 'error'}
+                  <p className="Error">
+                    Good guess but a wrong answer. Try again!
+                  </p>
+                {/if}
+              </form>
+            {/if}
+          {/function}
+        </script></code></pre>
+        <img class="fragment" src="assets/pictures/woah-php.jpg" alt="" style="position: absolute; right: -20px; top: -20px; width: 7em;transform: rotate(20deg);">
+      </section>
       <section class="center">
         <aside class="notes">
-          <p>И да, я здесь не пересказвыаю документацию — я лишь акцентирую ваше внимание на утверждениях, которые могут неверно истолкованы…</p>
-          <ol>
-            <li>Вот тут вы видите код React-компонента</li>
-            <li>Это результат эго выполнения — т. е. HTML</li>
-            <li>Попробуйте угадать: какой шаблонизатор исользован справа для получения идентичного результата?</li>
-          </ol>
-          <p>Пока вы пишите в чат варианты ответов, я обращу внимание, что выполнение обоих шаблонов даёт одинаковый результат в браузере…</p>
-          <p>Второй пример даже чуть лаконичнее — 22 строки вместо 26, но это сомнительное преимущество</p>
-          <p>… И-и-и-и правильный ответ — это Smarty, PHP-шаблонизатор</p>
+          Давайте ещё раз посмотрим на оба шаблона, дающие одинаковый результат:
+          * *
+          Какой вывод можно из этого сделать?
         </aside>
-        <!-- Разбить на три слайда -->
         <div class="code-area">
           <div class="code-area__code code-area__code_type_left">
             <pre><code class="hljs jsx" data-trim data-line-numbers><script type="text/template">
@@ -427,8 +485,10 @@
                     </form>
                   {/if}
                 {/function}
+                 
+                 
+                 
               </script></code></pre>
-              <img class="fragment" src="assets/pictures/woah-php.jpg" alt="" style="position: absolute; right: -20px; top: -20px; width: 7em;transform: rotate(20deg);">
             </div>
           </div>
           <div class="code-area__code code-area__code_type_bottom">
@@ -438,8 +498,8 @@
                 In which city is there a billboard that turns air into drinkable water?
               </p>
               <form>
-                <textarea  />
-                <br />
+                <textarea></textarea>
+                <br>
                 <button disabled>
                   Submit
                 </button>
@@ -452,7 +512,9 @@
         <aside class="notes">
           <p>Мы же все помним, кто создал React?.. Кстати, Meta (т. е. бывший Facebook) придумали не только React, но и целый форк PHP под названием Hack c собственной виртуальной машиной HipHop Virtual Machine</p>
 
-          <p>… Это, конечно же, шутка, но, возвращаясь к теме императивности или декларативности… Какие есть признаки имеративной разметки?</p>
+          * *
+
+          <p>… Это, конечно же, шутка, но, возвращаясь к теме императивности или декларативности…</p>
         </aside>
         <small>Перефразируя <a href="https://ru.wikipedia.org/wiki/Теорема_о_бесконечных_обезьянах">теорему «о бесконечных обезьянах»</a>:</small>
         <blockquote>
@@ -460,7 +522,67 @@
           <p>— Получится React</p>
         </blockquote>
       </section>
-      <!-- TODO: добавить примеры императивной разметки -->
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area fragment">
+          <div class="code-area__code code-area__code_type_left">
+            <h3>Императивный шаблон</h3>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <h3>Декларативный шаблон</h3>
+          </div>
+        </div>
+        <div class="code-area fragment">
+          <div class="code-area__code code-area__code_type_left">
+            <ul>
+              <li>Пошаговые инструкции</li>
+            </ul>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <ul>
+              <li>Описание конечного результата</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-area fragment">
+          <div class="code-area__code code-area__code_type_left">
+            <ul>
+              <li>Контроль над процессом</li>
+            </ul>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <ul>
+              <li>Контроль над результатом</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-area fragment">
+          <div class="code-area__code code-area__code_type_left">
+            <ul>
+              <li>Изменение состояния системы</li>
+            </ul>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <ul>
+              <li>Нет прямого управления состоянием</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-area fragment">
+          <div class="code-area__code code-area__code_type_left">
+            <ul>
+              <li>Детальный алгоритм</li>
+            </ul>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <ul>
+              <li>Краткость, наглядность</li>
+            </ul>
+          </div>
+        </div>
+      </section>
       <section data-transition="slide-in fade-out">
         <aside class="notes">
           if-else (в том числе тернарные) увеличивает метрику *complexity* — сложность восприятия кода
@@ -485,14 +607,62 @@
       </section>
       <section data-transition="fade-in slide-out">
         <aside class="notes">
-          <p>Оба этих признака уже упоминались в докладе и статье Алексея Ярошевича — именно поэтому так здорово, что у вы посмотрели их заранее и я могу не акценитровать на этом своё и ваше внимание, а сразу перейти к примерам:</p>
-          <p>…  Как выглядят декларативные шаблоны?</p>
+          <p>Императивный шаблон описывает, как именно достичь результата, а декларативный — какой результат требуется получить, не указывая шаги его достижения.</p>
+          Определение императивного шаблона
+
+          Императивный подход — это стиль, при котором составляется последовательность пошаговых инструкций, изменяющих состояние системы или программы.
+
+              Пример: вручную перебирается список, задаются условия, явно задаются изменения.
+
+              Акцент делается на процесс, управлении состоянием и деталях реализации.
+
+          Определение декларативного шаблона
+
+          Декларативный подход — это способ, при котором описывается желаемый результат или состояние, но не детали процесса его достижения.
+
+              Пример: используется встроенный метод фильтрации, указывается только критерий, а не способ перебора.
+
+              Фокус — на том, что нужно получить, а не на том, как именно этого достичь.
+
         </aside>
         <h2>Признаки императивной разметки</h2>
         <ul>
           <li>наличие <code>if-else</code> / <code>switch-case</code>-состояний</li>
           <li>порядок декларации == порядок результата</li>
         </ul>
+      </section>
+      <section>
+        <img src="assets/pictures/draw-house.png" alt="" style="position: absolute; right: 10%; top: 10%; z-index: 1;">
+        <pre class="fragment"><code class="hljs exlixir" data-trim data-line-numbers="|3|4|5|6|2-9|10-18"><script type="text/template">
+          function DrawHouse () {
+            // roof
+            newPath()
+            moveTo(0,100)
+            lineTo(100,100)
+            lineTo(50,150)
+            lineTo(0,100)
+            setColor("blue")
+            stroke()         
+            // walls
+            newPath()
+            moveTo(0,0)
+            lineTo(100,0)
+            lineTo(100,100)
+            lineTo(0,100)
+            lineTo(0,0)
+            setColor("brown")
+            stroke()
+            ...
+          }
+        </script></code></pre>
+        <pre class="fragment"><code class="hljs exlixir" data-trim data-line-numbers="|1|2|3|4-6|"><script type="text/template">
+          house = (roof 'above' (window 'over' walls)) 'at' (0,0)
+          roof = triangle 100 50 'color' "blue"
+          walls = square 100 'color' "brown"
+          window = w` 'above' w`
+            where w = square 50
+                  w` = w 'beside' w
+        </script></code></pre>
       </section>
       <section>
         <aside class="notes">
@@ -518,13 +688,1555 @@
           </li>
         </ul>
       </section>
-      <section class="center">
+      <section class="center" data-transition="fade">
         <aside class="notes">
-          <!-- Провести параллель, что декларативные шаблоны — это как CSS -->
+          
         </aside>
-        <h2 class="r-fit-text">Раньше тут была демонстрация работы декларативных шаблонизаторов (XSLT и XJST)</h2>
-      </section>  
-      <section data-transition="fade">
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre class="fragment" data-fragment-index="0"><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre class="fragment"><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre class="fragment"><code class="hljs xquery" data-trim data-line-numbers><script type="text/template">
+                <div class="product">
+                  <div class="product__title">{title}</div>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__oldprice">{oldPrice}</div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="1"><script type="text/template">
+              .product__title {}
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="2"><script type="text/template">
+                <div class="product">
+                  <div class="product__title">{title}</div>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__oldprice">{oldPrice}</div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="2"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="2"><script type="text/template">
+                <div class="product">
+                  <h3 class="product__title">{title}</h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__oldprice">{oldPrice}</div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="3"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="2-6"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__oldprice">{oldPrice}</div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="6"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {}
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="8"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__oldprice">{oldPrice}</div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="7"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="8"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <del class="product__oldprice">{oldPrice}</del>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="8"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="8,10"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="9-10"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="10"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <div class="product__sale">{sale} %</div>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="13-15"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="10"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="17"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {}
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="18"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {}
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <div class="product__action">{action}</div>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="19"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+              }
+               
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13-15"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <button class="product__action">
+                    {action}
+                  </button>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="21"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+                match: (domain == 'domain2.com' && href) => {}
+              }
+               
+               
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13-15"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <button class="product__action">
+                    {action}
+                  </button>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="22"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+                match: (domain == 'domain2.com' && href) => {
+                  tag: 'a'
+                }
+              }
+               
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13-15"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <a class="product__action">
+                    {action}
+                  </a>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="23"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+                match: (domain == 'domain2.com' && href) => {
+                  tag: 'a'
+                  mix: <Link view="inherit" href={href} />
+                }
+              }
+               
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13-18"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <a
+                    class="product__action link link_view_inherit"
+                    href={href}
+                  >
+                    {action}
+                  </a>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="24"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+                match: (domain == 'domain2.com' && href) => {
+                  tag: 'a'
+                  mix: <Link view="inherit" href={href} />
+                  match: (href.host != 'domain2.com') => {}
+                }
+              }
+               
+               
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="13-18"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <a
+                    class="product__action link link_view_inherit"
+                    href={href}
+                  >
+                    {action}
+                  </a>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers="24-26"><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+                match: (domain == 'domain2.com' && href) => {
+                  tag: 'a'
+                  mix: <Link view="inherit" href={href} />
+                  match: (href.host != 'domain2.com') => {
+                    addAttrs: { rel: 'nofollow noindex' }
+                  }
+                }
+              }
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers="16"><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <a
+                    class="product__action link link_view_inherit"
+                    href={href}
+                    rel="nofollow noindex"
+                  >
+                    {action}
+                  </a>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="center" data-transition="fade">
+        <aside class="notes">
+          
+        </aside>
+        <div class="code-area">
+          <div class="code-area__code code-area__code_type_bottom">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              <div class="product">
+                <div class="product__title">{title}</div>
+                <div class="product__subtitle">{subtitle}</div>
+                <div class="product__oldprice">{oldPrice}</div>
+                <div class="product__price">{price}</div>
+                <div class="product__action">{action}</div>
+              </div>
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_left">
+            <pre><code class="hljs html" data-trim data-line-numbers><script type="text/template">
+              .product__title {
+                tag: 'h3'
+                mix: <Heading size="l" />
+              }
+               
+              .product__oldprice {
+                tag: 'del'
+                wrap: <Discount />
+                after: ({ price, oldPrice }) =>
+                  <Sale>{price / oldPrice} %</Sale>
+              }
+               
+              .product__sale {
+                tag: span
+              }
+               
+              .product__action {
+                match: (domain == 'domain1.com') => {
+                  tag: 'button'
+                }
+                match: (domain == 'domain2.com' && href) => {
+                  tag: 'a'
+                  mix: <Link view="inherit" href={href} />
+                  match: (href.host != 'domain2.com') => {
+                    addAttrs: { rel: 'nofollow noindex' }
+                  }
+                }
+              }
+               
+            </script></code></pre>
+          </div>
+          <div class="code-area__code code-area__code_type_right">
+            <div style="position: relative;">
+              <pre><code class="hljs xquery" data-trim data-line-numbers><script type="text/template">
+                <div class="product">
+                  <h3
+                    class="product__title heading heading_size_l"
+                  >
+                    {title}
+                  </h3>
+                  <div class="product__subtitle">{subtitle}</div>
+                  <div class="product__discount">
+                    <del class="product__oldprice">{oldPrice}</del>
+                    <span class="product__sale">{sale} %</span>
+                  </div>
+                  <div class="product__price">{price}</div>
+                  <a
+                    class="product__action link link_view_inherit"
+                    href={href}
+                    rel="nofollow noindex"
+                  >
+                    {action}
+                  </a>
+                </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+              </script></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-transition="fade-out">
         <h2>Классовые React-компоненты</h2>
         <pre class="fragment"><code class="hljs jsx" data-trim data-line-numbers><script type="text/template">
           class Greeting extends Component {
@@ -579,6 +2291,7 @@
             <Select.Option value="mercedes">Mercedes</Select.Option>
             <Select.Option value="audi">Audi</Select.Option>
           </Select>
+           
         </script></code></pre>
 
         <p class="fragment">
@@ -657,9 +2370,11 @@
       <section>
         <h2>Паттерн FaCC</h2>
         <h3 class="fragment">Базовые понятия</h3>
-        <pre class="fragment"><code class="hljs jsx" data-trim data-line-numbers="|1|4|2,5|6|7-11"><script type="text/template">
+        <pre class="fragment"><code class="hljs jsx" data-trim data-line-numbers="|3|6|1,4,7|8|9-13"><script type="text/template">
+          import { Title, Subtitle, Price, … } from './child'
+
           export const ProductBase = ({ children, ...props }) => {
-            const product = getNormalizedData(props.product);
+            const product = getNormalizedData(props.product)
           
             return typeof children === 'function'
               ? children({ Title, Subtitle, Price, Unit, ...product })
@@ -669,7 +2384,7 @@
                   <Subtitle>{props.subtitle}</Subtitle>
                   <Price currency={product.currency}>{product.price}</Price>
                 </>
-              );
+              )
           };
         </script></code></pre>
       </section>
@@ -854,6 +2569,12 @@
       </section>
       <section class="center" style="text-align: center;">
         <h2>Вопросы?</h2>
+        <div>
+          <img src="assets/pictures/qr-code.svg" width="300px" alt="">
+        </div>
+        <div>
+          <a href="https://github.com/Realetive/lecture-declarative-jsx-with-facc-moscowjs" style="font-size: 0.9rem;">github.com/Realetive/lecture-declarative-jsx-with-facc-moscowjs</a>
+        </div>
       </section>
     </div>
   </div>
